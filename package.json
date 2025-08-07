@@ -18,6 +18,7 @@
   "dependencies": {
     "@graphql-codegen/cli": "^5.0.7",
     "@parcel/watcher": "^2.5.1",
+    "@urql/vue": "^1.4.3",
     "graphql": "^16.11.0",
     "vue": "^3.5.18"
   },
