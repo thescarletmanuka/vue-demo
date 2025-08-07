@@ -1,6 +1,8 @@
-# rev75-demo
+# Vue Demo
 
-This template should help get you started developing with Vue 3 in Vite.
+Use Graphql demo data (SpaceX launches) to play with Vue, urQL, Primevue
+
+Started from Create Vue App with typescript
 
 ## Recommended IDE Setup
 
