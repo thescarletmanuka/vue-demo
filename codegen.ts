@@ -1,8 +1,8 @@
 import type { CodegenConfig } from '@graphql-codegen/cli'
 
 const config: CodegenConfig = {
-  schema: 'https://graphql.org/graphql/',
-  documents: ['src/**/*.vue'],
+  schema: 'https://spacex-production.up.railway.app/graphql/',
+  documents: [`src/**/*.vue`],
   ignoreNoDocuments: true, // for better experience with the watcher
   generates: {
     './src/gql/': {
