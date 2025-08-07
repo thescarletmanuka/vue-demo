@@ -3,7 +3,7 @@ import { useQuery } from '@urql/vue'
 import { graphql } from '../src/gql'
 import { computed } from 'vue'
 
-import DataTable from 'primevue/datatable'
+import DataTable, { type DataTableCellEditCompleteEvent } from 'primevue/datatable'
 import Column from 'primevue/column'
 import InputText from 'primevue/inputtext'
 
@@ -34,7 +34,7 @@ const launches =
         launch_date_utc: l.launch_date_utc,
         launch_date: new Date(l.launch_date_utc).toLocaleString(), // MBR - convert to local date string
         mission_name: l.mission_name?.trim(),
-        comment: '',
+        comment: localStorage.getItem(l.id || '') || '', // MBR - dirty hack because ID might be null !?!
       })),
   ) || [] // MBR - This may be my fate with JS/TS, but I don't like this fallback hiding at the end of the longer expression
 
@@ -43,9 +43,10 @@ const launches =
 //   return b.launch_date_utc.localeCompare(a.launch_date_utc) // MBR - should I also be null checking the date fields?
 // })
 
-const onNoteEditCompleted = (event: any) => {
+const onNoteEditCompleted = (event: DataTableCellEditCompleteEvent) => {
   const { data, newValue } = event
   data.comment = newValue
+  localStorage.setItem(data.id, newValue)
 }
 </script>
 
