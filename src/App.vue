@@ -3,7 +3,10 @@ import { useQuery } from '@urql/vue'
 import { graphql } from '../src/gql'
 import { computed } from 'vue'
 
-const { data } = useQuery({
+import DataTable from 'primevue/datatable'
+import Column from 'primevue/column'
+
+const { data, fetching } = useQuery({
   // MBR - use Launches Past so only get recent launces
   query: graphql(`
     query GetLaunches {
@@ -32,11 +35,16 @@ const launches = computed(
 
 <template>
   <h1>SpaceX Launches</h1>
-  <ul>
-    <li v-for="launch of launches">
-      {{ launch.mission_name }} - {{ new Date(launch.launch_date_utc).toLocaleDateString() }}
-    </li>
-  </ul>
+  <div v-if="fetching">
+    <p>Loading...</p>
+  </div>
+  <div v-else>
+    <DataTable :value="launches" tableStyle="min-width: 50rem" stripedRows paginator :rows="10">
+      <Column field="mission_name" header="Mission"></Column>
+      <!-- MBR: Ideally make this a proper localisable dat, but utc strings are at least human readable -->
+      <Column field="launch_date_utc" header="Date"></Column>
+    </DataTable>
+  </div>
 </template>
 
 <style scoped></style>
